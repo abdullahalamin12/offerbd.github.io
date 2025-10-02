@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এমবি ও অফার বাজার | আপনার সিম অফার স্টোর</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font for better Bangla rendering */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Baloo+Da+2:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Baloo Da 2', 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .offer-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        /* Style for the Chatbot container */
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+        }
+        .user-message {
+            background-color: #d1e7dd; /* Light green */
+            align-self: flex-end;
+        }
+        .ai-message {
+            background-color: #e2e8f0; /* Light gray */
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-teal-500 to-cyan-600 shadow-lg p-6 sm:p-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">এমবি ও অফার বাজার</h1>
+            <p class="text-xl text-cyan-100 font-medium">আপনার পছন্দের সব সিম অফার এখন এক ক্লিকেই!</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- Instruction Card -->
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-lg mb-8" role="alert">
+            <p class="font-bold text-lg">কিভাবে অর্ডার করবেন?</p>
+            <p>আপনার পছন্দের অফারটি খুঁজে **"WhatsApp-এ কিনুন"** বাটনে ক্লিক করুন। মেসেজে আপনার নম্বরটি দিন এবং পেমেন্টের স্ক্রিনশট শেয়ার করুন।</p>
+            <p class="text-sm mt-1">দ্রষ্টব্য: অফার পেতে আপনার বিকাশ/নগদ নম্বর এবং পেমেন্ট স্ক্রিনশট লাগবে।</p>
+        </div>
+
+        <!-- Offer Categories (Simplified for space, assume data is still populated as before) -->
+        <div id="offers-container" class="space-y-12">
+            
+            <!-- Category 1: Grameenphone Offers -->
+            <section>
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-teal-500 pb-2">গ্রামীণফোন (GP) অফার</h2>
+                <div id="gp-offers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Example Offer Card 1.1 -->
+                    <div class="offer-card bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <h3 class="text-2xl font-bold text-teal-600 mb-2">৫ জিবি ইন্টারনেট</h3>
+                        <p class="text-gray-600 mb-4">মেয়াদ: ৩০ দিন</p>
+                        <p class="text-4xl font-extrabold text-red-600 mb-4">৳ ১২৯</p>
+                        <a href="#" onclick="orderNow('GP ৫ জিবি ইন্টারনেট (৩০ দিন) - ১২৯ টাকা')" 
+                           class="w-full inline-block text-center bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-150">
+                            WhatsApp-এ কিনুন
+                        </a>
+                    </div>
+                     <!-- Example Offer Card 1.2 -->
+                    <div class="offer-card bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <h3 class="text-2xl font-bold text-teal-600 mb-2">১ জিবি + ১০০ মিনিট</h3>
+                        <p class="text-gray-600 mb-4">মেয়াদ: ৭ দিন</p>
+                        <p class="text-4xl font-extrabold text-red-600 mb-4">৳ ৫৯</p>
+                        <a href="#" onclick="orderNow('GP ১ জিবি + ১০০ মিনিট (৭ দিন) - ৫৯ টাকা')" 
+                           class="w-full inline-block text-center bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-150">
+                            WhatsApp-এ কিনুন
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category 2: Robi Offers -->
+            <section>
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-red-500 pb-2">রবি (Robi) অফার</h2>
+                <div id="robi-offers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Example Offer Card 2.1 -->
+                    <div class="offer-card bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <h3 class="text-2xl font-bold text-red-600 mb-2">১০০ মিনিট + ২ জিবি</h3>
+                        <p class="text-gray-600 mb-4">মেয়াদ: ৩০ দিন</p>
+                        <p class="text-4xl font-extrabold text-red-600 mb-4">৳ ১৪৯</p>
+                        <a href="#" onclick="orderNow('Robi ১০০ মিনিট + ২ জিবি (৩০ দিন) - ১৪৯ টাকা')" 
+                           class="w-full inline-block text-center bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-150">
+                            WhatsApp-এ কিনুন
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        
+        <!-- --- AI Customer Support Section (Feature 1) --- -->
+        <section class="mt-16 max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6 border-b-2 border-blue-500 pb-2">এআই (AI) সহকারী</h2>
+            <p class="text-center text-gray-600 mb-4">অফার, প্যাকেজ বা সিমের নিয়মকানুন সম্পর্কে যেকোনো প্রশ্ন করুন!</p>
+
+            <div class="bg-white p-4 rounded-xl shadow-lg">
+                <!-- Chat Display -->
+                <div id="chat-messages" class="chat-container flex flex-col p-4 space-y-3 rounded-lg">
+                    <!-- Initial AI message -->
+                    <div class="ai-message max-w-xs sm:max-w-md p-3 rounded-xl shadow-md text-gray-700">
+                        <p>নমস্কার! আমি আপনার এআই সহকারী। যেকোনো অফার বা সার্ভিস সম্পর্কে জানতে আমাকে জিজ্ঞাসা করুন।</p>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="flex mt-4">
+                    <input type="text" id="user-input" placeholder="আপনার প্রশ্নটি লিখুন..." 
+                           class="flex-grow p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="send-btn" onclick="sendMessage()" 
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-5 rounded-r-lg transition duration-150">
+                        পাঠান
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Offer Post Generator Section (Feature 2) --- -->
+        <section class="mt-16 max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6 border-b-2 border-purple-500 pb-2">
+                ✨ ফেসবুক পোস্ট ড্রাফট জেনারেটর
+            </h2>
+            <p class="text-center text-gray-600 mb-4">
+                আপনার নতুন অফারটি লিখুন, আর এআই স্বয়ংক্রিয়ভাবে একটি আকর্ষণীয় ফেসবুক পোস্ট তৈরি করে দেবে!
+            </p>
+
+            <div class="bg-white p-4 rounded-xl shadow-lg">
+                <!-- Input Area -->
+                <textarea id="offer-draft-input" rows="3" placeholder="যেমন: রবি সিমে ৪ জিবি ইন্টারনেট + ১৫০ মিনিট, মেয়াদ ৭ দিন, দাম ৯৯ টাকা।"
+                          class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 mb-4"></textarea>
+
+                <button id="draft-btn" onclick="generatePostDraft()" 
+                        class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-5 rounded-lg transition duration-150 flex items-center justify-center">
+                    <span class="mr-2">✨</span> পোস্ট তৈরি করুন
+                </button>
+
+                <!-- Output Area -->
+                <div id="draft-output" class="mt-4 p-4 border border-dashed border-gray-300 rounded-lg bg-gray-50 min-h-[100px] text-gray-800 whitespace-pre-wrap">
+                    <!-- Generated post will appear here -->
+                    এখানে আপনার আকর্ষণীয় ফেসবুক পোস্টের খসড়া দেখতে পাবেন।
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-sm">© ২০২৫ এমবি ও অফার বাজার। সব অধিকার সংরক্ষিত।</p>
+            <p class="text-sm mt-1">যোগাযোগ: <span class="text-teal-400">01XXXXXXXXX</span></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for WhatsApp Ordering and Gemini API -->
+    <script>
+        // --- Configuration ---
+        const YOUR_WHATSAPP_NUMBER = '8801893241507'; // আপনার WhatsApp নম্বরটি এখানে বসান
+        const apiKey = ""; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        // --- WhatsApp Ordering Function ---
+        /**
+         * Generates a WhatsApp deep link with pre-filled order text.
+         * @param {string} offerName - The name of the offer being ordered.
+         */
+        function orderNow(offerName) {
+            const encodedOffer = encodeURIComponent(offerName);
+            
+            // Pre-filled message in Bangla:
+            // "আমি এই অফারটি কিনতে চাই: [Offer Name]। আমার নম্বর: [এখানে আপনার মোবাইল নম্বর লিখুন], পেমেন্ট স্ক্রিনশট সহ। ধন্যবাদ।"
+            const prefilledText = `আমি এই অফারটি কিনতে চাই: ${encodedOffer}। আমার নম্বর: [এখানে আপনার মোবাইল নম্বর লিখুন], পেমেন্ট স্ক্রিনশট সহ। ধন্যবাদ।`;
+
+            const whatsappLink = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${prefilledText}`;
+            window.open(whatsappLink, '_blank');
+        }
+
+        // Initialize listeners on load
+        document.addEventListener('DOMContentLoaded', () => {
+             // Setup event listener for Enter key in chat input
+            document.getElementById('user-input').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+
+        // --- Gemini API Functions for AI Assistant (Feature 1) ---
+        let isTyping = false;
+
+        /**
+         * Helper function to add a message to the chat UI.
+         * @param {string} text - The message content.
+         * @param {string} sender - 'user' or 'ai'.
+         * @param {Array<Object>} [sources=[]] - Array of source objects for AI messages.
+         */
+        function addMessageToChat(text, sender, sources = []) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            
+            messageDiv.className = `max-w-xs sm:max-w-md p-3 rounded-xl shadow-md ${
+                sender === 'user' ? 'user-message ml-auto text-right' : 'ai-message mr-auto text-left'
+            }`;
+            
+            let htmlContent = `<p>${text}</p>`;
+
+            if (sources.length > 0) {
+                const sourceList = sources.map((source, index) => 
+                    `<a href="${source.uri}" target="_blank" class="text-xs text-blue-600 hover:text-blue-800 block underline">${source.title || 'তথ্যসূত্র'}</a>`
+                ).join('');
+                htmlContent += `<div class="mt-2 pt-2 border-t border-gray-300 text-xs text-gray-500">তথ্যসূত্র: ${sourceList}</div>`;
+            }
+
+            messageDiv.innerHTML = htmlContent;
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to the bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        /**
+         * Exponential backoff for API calls.
+         */
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 && i < maxRetries - 1) {
+                        const delay = Math.pow(2, i) * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    return response;
+                } catch (error) {
+                    if (i < maxRetries - 1) {
+                        const delay = Math.pow(2, i) * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    throw error;
+                }
+            }
+            throw new Error("Maximum retries reached for API call.");
+        }
+
+
+        /**
+         * Calls the Gemini API with the user's query and fetches response with grounding (for Chatbot).
+         * @param {string} query - The user's message.
+         */
+        async function callGeminiApi(query) {
+            const systemPrompt = "You are a friendly and knowledgeable telecom offer assistant for a local Bangladeshi mobile data/minute package reseller. Answer user questions concisely. Use Google Search to provide up-to-date information, especially regarding general telecom policies or network issues. Respond primarily in Bengali (Bangla).";
+
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, options);
+                const result = await response.json();
+                
+                const candidate = result.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                    return { text, sources };
+                } else {
+                    return { text: "দুঃখিত, এই মুহূর্তে আমি আপনার প্রশ্নের উত্তর দিতে পারছি না।", sources: [] };
+                }
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return { text: "নেটওয়ার্ক সমস্যা বা API-এর ত্রুটির কারণে আপনার অনুরোধ প্রক্রিয়া করা যায়নি।", sources: [] };
+            }
+        }
+
+        /**
+         * Handles sending message and updating UI.
+         */
+        async function sendMessage() {
+            if (isTyping) return;
+
+            const inputElement = document.getElementById('user-input');
+            const query = inputElement.value.trim();
+
+            if (query === '') return;
+
+            // 1. Display user message
+            addMessageToChat(query, 'user');
+            inputElement.value = ''; // Clear input
+
+            // 2. Set loading state
+            isTyping = true;
+            const sendButton = document.getElementById('send-btn');
+            sendButton.disabled = true;
+            sendButton.textContent = '...লিখছে';
+
+            // 3. Call API
+            const { text, sources } = await callGeminiApi(query);
+
+            // 4. Display AI response
+            addMessageToChat(text, 'ai', sources);
+            
+            // 5. Reset state
+            isTyping = false;
+            sendButton.disabled = false;
+            sendButton.textContent = 'পাঠান';
+        }
+
+
+        // --- Post Draft Generator Function (Feature 2) ---
+        let isDrafting = false;
+
+        async function generatePostDraft() {
+            if (isDrafting) return;
+
+            const inputElement = document.getElementById('offer-draft-input');
+            const outputElement = document.getElementById('draft-output');
+            const draftButton = document.getElementById('draft-btn');
+            const offerDetails = inputElement.value.trim();
+
+            if (offerDetails === '') {
+                outputElement.textContent = "দয়া করে অফারের বিবরণ লিখুন।";
+                return;
+            }
+
+            // Set loading state
+            isDrafting = true;
+            draftButton.disabled = true;
+            draftButton.innerHTML = '<span class="mr-2">...</span> পোস্ট তৈরি হচ্ছে';
+            outputElement.textContent = "এআই আপনার পোস্টটি তৈরি করছে, দয়া করে অপেক্ষা করুন...";
+            outputElement.classList.add('animate-pulse');
+
+            const systemPrompt = "You are a professional social media marketing copywriter specializing in attractive and urgent sales posts for telecom offers in Bangladesh. Your goal is to write a short, catchy, and engaging Facebook post (in Bengali) that encourages immediate purchase via WhatsApp. Do not include any HTML formatting, just the raw post text. Use relevant emojis and clear call-to-actions (CTA).";
+            const userQuery = `Write a Facebook sales post (Bangla) for the following mobile offer details. Add a clear CTA to WhatsApp at the end: ${offerDetails}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, options);
+                const result = await response.json();
+                
+                const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text || "দুঃখিত, পোস্ট তৈরি করা সম্ভব হয়নি। আবার চেষ্টা করুন।";
+
+                // Display result
+                outputElement.textContent = generatedText;
+
+            } catch (error) {
+                console.error("Gemini API Error for Drafting:", error);
+                outputElement.textContent = "নেটওয়ার্ক সমস্যা বা ত্রুটির কারণে পোস্ট তৈরি করা সম্ভব হয়নি।";
+            } finally {
+                // Reset state
+                isDrafting = false;
+                draftButton.disabled = false;
+                draftButton.innerHTML = '<span class="mr-2">✨</span> পোস্ট তৈরি করুন';
+                outputElement.classList.remove('animate-pulse');
+            }
+        }
+    </script>
+
+</body>
+</html>
